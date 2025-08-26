@@ -1,0 +1,14 @@
+.root{
+	-fx-background-color: #100000;
+}
+
+.label{
+	-fx-font-size: 20;
+	-fx-font-family: "Lucida Console";
+	-fx-text-fill: #ffffff;
+	-fx-alignment : center;
+}
+
+#titleLable{
+	-fx-font-size: 60;
+}
