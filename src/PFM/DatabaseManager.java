@@ -72,15 +72,22 @@ public class DatabaseManager {
     		e.printStackTrace();
     	}
     }
-    
+    /**
+     * 
+     * @param entryList the entry list to be added
+     * @param entryType type of the entry list to decide what table to enter to
+     */
     public static void addEntryListToTable(ArrayList<Entry> entryList, EntryType entryType) {
     	String url = "jdbc:sqlite:finance.db"; 
     	String insertIntoDatabaseString = "INSERT INTO " + entryType.getTableName() + " (category, amount, recurrence) VALUES (?,?,?)";
     	String updateIntoDatabaseString = "UPDATE " + entryType.getTableName() + " SET category = ?, amount = ?, recurrence = ? WHERE id = ?";
+    	
+    	
     	try (Connection conn = DriverManager.getConnection(url);
-    		PreparedStatement insertIntoDatabasePStatement = conn.prepareStatement(insertIntoDatabaseString);
+    		PreparedStatement insertIntoDatabasePStatement = conn.prepareStatement(insertIntoDatabaseString, Statement.RETURN_GENERATED_KEYS);
     			PreparedStatement UpdateIntoDatabasePStatement = conn.prepareStatement(updateIntoDatabaseString, Statement.RETURN_GENERATED_KEYS)){
     		for(Entry entry: entryList) {
+    			//if that entry isnt set yet
     			if(entry.getId() == -1 ) {
 		    		insertIntoDatabasePStatement.setString(1, entry.getCategory());
 		    		insertIntoDatabasePStatement.setDouble(2, entry.getAmount());
@@ -156,6 +163,11 @@ public class DatabaseManager {
     	}
     	
     	 return entryList;
+    	
+    }
+    //TODO
+    //combines entries of similar size
+    private static void cleanupEntries() {
     	
     }
    

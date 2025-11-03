@@ -18,7 +18,7 @@ public class RecurringEntry extends Entry{
 	public int getDaysUntillNextPayment() {
 		return recurringDays;
 	}
-	public void getRecurringDays(int frequencyInDays) {
+	public void setRecurringDays(int frequencyInDays) {
 		this.recurringDays = frequencyInDays;
 	}
 	
